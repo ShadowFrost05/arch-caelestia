@@ -8,7 +8,7 @@ echo "==> [2/5] Меняем временный ly на SDDM + тему Caelesti
 sudo systemctl disable ly@tty2.service 2>/dev/null || sudo systemctl disable ly.service 2>/dev/null || true
 sudo pacman -Rns --noconfirm ly 2>/dev/null || true
 sudo pacman -S --needed --noconfirm sddm qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg
-yay -S --needed --noconfirm sddm-theme-caelestia-git
+yay -S --needed --noconfirm caelestia-sddm-locklike-git
 
 sudo mkdir -p /etc/sddm.conf.d
 printf "[Theme]\nCurrent=caelestia\n" | sudo tee /etc/sddm.conf.d/theme.conf > /dev/null

@@ -35,7 +35,7 @@ echo "==> [5/5] Привязываем Snapper к Limine..."
 if [ -f /boot/limine.conf ] || [ -d /boot/EFI/arch-limine ]; then
     sudo pacman -S --needed --noconfirm inotify-tools
     yay -S --needed --noconfirm limine-mkinitcpio-hook limine-snapper-sync
-    [ -f /boot/EFI/arch-limine/limine.conf ] && sudo mv /boot/EFI/arch-limine/limine.conf /boot/limine.conf
+    sudo test -f /boot/EFI/arch-limine/limine.conf [ -f /boot/EFI/arch-limine/limine.conf ] && sudo mv[ -f /boot/EFI/arch-limine/limine.conf ] && sudo mv sudo mv /boot/EFI/arch-limine/limine.conf /boot/limine.conf
     echo 'ESP_PATH="/boot"' | sudo tee /etc/default/limine > /dev/null
     sudo systemctl enable --now limine-snapper-sync.service
     sudo limine-snapper-sync

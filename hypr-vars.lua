@@ -1,6 +1,6 @@
 return {
     -- Changing default apps:
-    browser          = "zen-browser",
+    browser          = "vivaldi",
     editor           = "zeditor",
 
     -- Changing window/decoration properties:

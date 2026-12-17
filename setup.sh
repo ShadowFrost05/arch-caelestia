@@ -7,7 +7,7 @@ sudo snapper -c root create -d "Before sincore-post-install" 2>/dev/null || true
 echo "==> [2/6] Меняем временный ly на SDDM (Wayland) + тему Caelestia..."
 sudo systemctl disable ly@tty2.service 2>/dev/null || sudo systemctl disable ly.service 2>/dev/null || true
 sudo pacman -Rns --noconfirm ly 2>/dev/null || true
-sudo pacman -S --needed --noconfirm sddm weston qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg
+sudo pacman -S --needed --noconfirm sddm qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg
 yay -S --needed --noconfirm caelestia-sddm-locklike-git
 
 sudo mkdir -p /etc/sddm.conf.d
@@ -20,7 +20,6 @@ GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell
 
 [Wayland]
 CompositorCommand=weston --shell=kiosk
-" | sudo tee /etc/sddm.conf.d/10-wayland.conf > /dev/null
 sudo systemctl enable sddm.service
 
 echo "==> [3/6] Ставим софт, курсор и службы печати..."
